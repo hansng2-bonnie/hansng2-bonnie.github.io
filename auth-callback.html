@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>이메일 인증 — [앱 이름]</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .box{text-align:center;padding:56px 0 24px}
+  .box .icon{font-size:48px;line-height:1}
+  .box h1{font-size:26px;margin:16px 0 8px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html">[앱 이름]</a>
+</header>
+
+<!-- 폰: 앱으로 이동 -->
+<section id="mobile" class="box hide">
+  <div class="icon">📱</div>
+  <h1>앱으로 이동하는 중…</h1>
+  <p class="muted">앱이 자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+  <a id="open-app" class="cta" href="#">앱 열기</a>
+  <p class="muted" style="margin-top:28px">
+    앱이 설치되어 있지 않다면 <a href="https://play.google.com/store/apps/details?id=com.Bonnie.dating_app">Google Play</a>에서 설치한 뒤,<br>
+    가입한 이메일과 비밀번호로 로그인해 주세요. 인증은 이미 완료되었습니다.
+  </p>
+</section>
+
+<!-- PC: 안내만 -->
+<section id="desktop" class="box hide">
+  <div class="icon">✅</div>
+  <h1>이메일 인증이 완료되었습니다</h1>
+  <p>휴대폰에서 [앱 이름] 앱을 열고<br>가입한 이메일과 비밀번호로 로그인해 주세요.</p>
+  <p class="muted">이 창은 닫으셔도 됩니다.</p>
+</section>
+
+<!-- 오류: 만료되었거나 이미 사용된 링크 -->
+<section id="error" class="box hide">
+  <div class="icon">⚠️</div>
+  <h1>인증 링크를 사용할 수 없습니다</h1>
+  <p>링크가 만료되었거나 이미 사용되었습니다.</p>
+  <p class="muted">이미 인증을 마치셨다면 앱에서 바로 로그인하시면 됩니다.<br>
+    로그인이 안 되면 앱에서 같은 이메일로 다시 가입해 새 인증 메일을 받아 주세요.</p>
+  <p class="muted" id="error-detail"></p>
+</section>
+
+<footer>문의: <a href="mailto:[문의 이메일]">[문의 이메일]</a></footer>
+</div>
+
+<script>
+(function () {
+  // 앱 딥링크 (AndroidManifest / Info.plist 에 등록된 것과 같아야 함)
+  var APP_LINK = 'com.bonnie.datingapp://login-callback';
+
+  var query = new URLSearchParams(location.search);
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var get = function (k) { return query.get(k) || hash.get(k); };
+
+  function show(id) { document.getElementById(id).classList.remove('hide'); }
+
+  // Supabase 는 실패 시 error / error_code / error_description 을 붙여 보냄
+  if (get('error') || get('error_code')) {
+    var desc = get('error_description');
+    if (desc) document.getElementById('error-detail').textContent = '(' + desc + ')';
+    show('error');
+    return;
+  }
+
+  var ua = navigator.userAgent;
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS
+
+  if (!isMobile) { show('desktop'); return; }
+
+  // 폰: code 등 받은 파라미터를 그대로 앱에 넘김 → supabase_flutter 가 세션 생성
+  var target = APP_LINK + location.search + location.hash;
+  document.getElementById('open-app').href = target;
+  show('mobile');
+  setTimeout(function () { location.href = target; }, 300);
+})();
+</script>
+</body>
+</html>

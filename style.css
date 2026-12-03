@@ -1,0 +1,23 @@
+:root{--fg:#1f2328;--muted:#656d76;--accent:#e2557a;--bg:#fff;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--fg);background:var(--bg);line-height:1.75;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+header{border-bottom:1px solid var(--line);margin-bottom:28px;padding-bottom:16px}
+header a.brand{font-weight:700;font-size:20px;color:var(--accent);text-decoration:none}
+nav a{margin-right:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:28px;margin:8px 0 4px}
+h2{font-size:19px;margin:36px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+p,li{font-size:15.5px}
+.muted{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8f9fa}
+.hero{text-align:center;padding:48px 0 24px}
+.hero h1{font-size:34px}
+.cta{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.card b{display:block;margin-bottom:4px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+.todo{background:#fff4d6;padding:0 3px;border-radius:3px}
